@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" />
+  <title>Essai du fond</title>
+  <link rel="icon" href="data:," />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js",
+        "cubolith": "/dist/cubolith.js",
+        "cubolith/fond": "/dist/fond.min.js"
+      }
+    }
+  </script>
+  <body style="margin: 0"></body>
+  <script type="module">
+    const adresse = new URL(location);
+    if (!adresse.searchParams.has('fige')) location.replace(adresse.pathname + '?fige');
+    else window.pret = 1;
+  </script>
+</html>

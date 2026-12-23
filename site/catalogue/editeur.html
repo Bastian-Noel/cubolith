@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Éditeur de vues cubolith</title>
+    <link rel="icon" href="../icone.svg" />
+    <link rel="stylesheet" href="editeur.css" />
+    <script type="importmap">
+      { "imports": { "three": "../lib/three.module.min.js", "cubolith": "../lib/cubolith.min.js" } }
+    </script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Vues">
+        <ol id="vues"></ol>
+        <select id="forme" aria-label="Ajouter une vue">
+          <option value="">+ Vue</option>
+        </select>
+      </nav>
+      <div class="gestes">
+        <button type="button" id="annuler">Annuler</button>
+        <button type="button" id="retablir">Rétablir</button>
+        <button type="button" id="lire">Lire</button>
+        <button type="button" id="voir-code" aria-pressed="true">Code</button>
+        <button type="button" id="copier" class="fort">Copier le code</button>
+      </div>
+    </header>
+    <section id="volet-code" aria-label="Code">
+      <div class="choix" role="group" aria-label="Code affiché">
+        <button type="button" id="une" aria-pressed="true">Cette vue</button>
+        <button type="button" id="toutes" aria-pressed="false">Code complet</button>
+      </div>
+      <div id="editeur-code">
+        <pre id="couleurs" aria-hidden="true"></pre>
+        <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Code de la vue"></textarea>
+      </div>
+      <p id="note-code"></p>
+    </section>
+    <main>
+      <div id="cadre">
+        <div
+          id="scene"
+          tabindex="0"
+          aria-label="La vue. Flèches : déplacer l’élément choisi. Majuscule et flèches : tourner la caméra."
+        ></div>
+        <svg id="poignees" aria-hidden="true"></svg>
+        <p id="erreur" role="alert"></p>
+      </div>
+      <p id="aide">Vide : tourner. Molette : zoomer. Clic droit : décaler. Bloc : déplacer.</p>
+    </main>
+    <aside aria-label="Réglages">
+      <div id="c-donnees"></div>
+      <section id="s-element">
+        <h2>Bloc</h2>
+        <div id="blocs" class="puces" role="group" aria-label="Bloc choisi"></div>
+        <div id="dessin">
+          <div class="etages">
+            <span>Étage</span>
+            <div id="etages" class="puces" role="group" aria-label="Étage dessiné"></div>
+          </div>
+          <div id="grille" role="group" aria-label="Cubes de l’étage"></div>
+          <div class="pas">
+            <span
+              >Largeur <button type="button" data-t="w-1" aria-label="Moins large">−</button
+              ><button type="button" data-t="w1" aria-label="Plus large">+</button></span
+            ><span
+              >Profondeur <button type="button" data-t="d-1" aria-label="Moins profond">−</button
+              ><button type="button" data-t="d1" aria-label="Plus profond">+</button></span
+            ><span
+              >Étages <button type="button" data-t="h-1" aria-label="Un étage de moins">−</button
+              ><button type="button" data-t="h1" aria-label="Un étage de plus">+</button></span
+            >
+          </div>
+        </div>
+        <div id="c-element"></div>
+        <details>
+          <summary>Position précise</summary>
+          <div id="c-place"></div>
+          <button type="button" id="retirer">Retirer ce bloc</button>
+        </details>
+      </section>
+      <section id="s-materiau">
+        <h2>Matériau <span id="nom-materiau"></span></h2>
+        <div id="materiaux" role="group" aria-label="Matériau"></div>
+      </section>
+      <section>
+        <h2>Caméra</h2>
+        <div class="deux" id="angles"></div>
+        <details>
+          <summary>Réglage précis</summary>
+          <div id="c-camera"></div>
+        </details>
+      </section>
+      <section>
+        <h2>Vue</h2>
+        <div id="c-vue"></div>
+        <details>
+          <summary>Ranger et essayer</summary>
+          <label class="champ large"
+            ><span>Format</span
+            ><select id="format">
+              <option value="">libre</option>
+              <option value="16/9">ordinateur</option>
+              <option value="9/16">téléphone</option>
+              <option value="1">carré</option>
+            </select></label
+          >
+          <div class="deux">
+            <button type="button" id="monter">Avancer</button><button type="button" id="descendre">Reculer</button
+            ><button type="button" id="dupliquer">Dupliquer</button><button type="button" id="supprimer">Supprimer</button>
+          </div>
+        </details>
+      </section>
+      <a href="index.html">Voir le catalogue</a>
+    </aside>
+    <script type="module" src="editeur.js"></script>
+  </body>
+</html>

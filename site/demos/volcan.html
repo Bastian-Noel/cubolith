@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Le Morbas en direct : une démo de cubolith</title>
+    <meta name="description" content="Des mesures qui arrivent en continu, un seuil d’alerte à régler, une secousse à déclencher." />
+    <link rel="icon" href="../icone.svg" />
+    <link rel="stylesheet" href="../commun.css" />
+    <link rel="stylesheet" href="volcan.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "../lib/three.module.min.js",
+          "cubolith": "../lib/cubolith.min.js",
+          "cubolith/fond": "../lib/fond.min.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="barre">
+      <a href="../index.html#demos">Toutes les démos</a>
+      <span>Données inventées</span>
+      <a href="https://github.com/Bastian-Noel/cubolith/blob/main/site/demos/volcan.js">Voir le code</a>
+    </header>
+    <main>
+      <h1>Le Morbas en direct</h1>
+      <p id="etat" role="status"></p>
+      <div id="scene"></div>
+      <form>
+        <label for="seuil">Seuil d’alerte <output id="valeur"></output></label>
+        <input type="range" id="seuil" min="2" max="9" step="0.5" value="6" />
+        <button type="button" id="pause" aria-pressed="false">Mettre en pause</button>
+        <button type="button" id="secousse">Déclencher une secousse</button>
+      </form>
+    </main>
+    <script type="module" src="volcan.js"></script>
+  </body>
+</html>

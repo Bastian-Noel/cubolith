@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Catalogue de cubolith</title>
+    <link rel="icon" href="../icone.svg" />
+    <link rel="stylesheet" href="catalogue.css" />
+    <script type="importmap">
+      { "imports": { "three": "../lib/three.module.min.js", "cubolith": "../lib/cubolith.min.js" } }
+    </script>
+  </head>
+  <body>
+    <nav id="rayons" aria-label="Catalogue"><a href="../index.html">cubolith</a><a href="editeur.html">Éditeur de vues</a></nav>
+    <main>
+      <div id="scene"></div>
+      <header>
+        <h1 id="titre"></h1>
+        <p id="note"></p>
+      </header>
+      <p id="bulle" role="status"></p>
+    </main>
+    <aside>
+      <form id="reglages">
+        <label
+          >Matériau
+          <select id="materiau"></select
+        ></label>
+        <label
+          >Trajet
+          <select id="chemin">
+            <option value="droit">droit</option>
+            <option value="arc">en arc</option>
+            <option value="courbe">en courbe</option>
+            <option value="spirale">en spirale</option>
+            <option value="chute">en chute</option>
+          </select></label
+        >
+        <label>Étalement des départs <input id="decalage" type="range" min="0" max="0.9" step="0.05" value="0.4" /></label>
+        <label>Casse en route <input id="force" type="range" min="0" max="1" step="0.05" value="0" /></label>
+        <label class="case"><input id="eviter" type="checkbox" /> Les cubes s’évitent</label>
+      </form>
+      <label for="code">Réglages de la page</label>
+      <textarea id="code" spellcheck="false" autocapitalize="off"></textarea>
+      <p id="erreur" role="alert"></p>
+      <div class="gestes">
+        <button id="rejouer" type="button">Rejouer le passage</button>
+        <button id="copier" type="button">Copier le code</button>
+        <button id="image" type="button">Enregistrer l’image</button>
+      </div>
+    </aside>
+    <script type="module" src="catalogue.js"></script>
+  </body>
+</html>

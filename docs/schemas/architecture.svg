@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" font-family="system-ui,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>Le trajet d’une image dans la bibliothèque, dossier par dossier</title>
+<defs><marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b2580"/></marker><marker id="q" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff6a3d"/></marker></defs>
+<rect width="900" height="330" rx="10" fill="#e6ebff"/>
+<rect x="30" y="40" width="200" height="74" rx="6" fill="#fff"/>
+<text x="46" y="71" font-size="17" text-anchor="start" fill="#1b2580" font-weight="700" font-family="ui-monospace,Consolas,monospace">scene/ histoire</text>
+<text x="46" y="96" font-size="15" text-anchor="start" fill="#1b2580">l’entrée publique</text>
+<rect x="30" y="210" width="200" height="74" rx="6" fill="#fff"/>
+<text x="46" y="241" font-size="17" text-anchor="start" fill="#1b2580" font-weight="700" font-family="ui-monospace,Consolas,monospace">connecteurs/</text>
+<text x="46" y="266" font-size="15" text-anchor="start" fill="#1b2580">gestes et temps</text>
+<rect x="350" y="40" width="200" height="74" rx="6" fill="#fff"/>
+<text x="366" y="71" font-size="17" text-anchor="start" fill="#1b2580" font-weight="700" font-family="ui-monospace,Consolas,monospace">dispositions/</text>
+<text x="366" y="96" font-size="15" text-anchor="start" fill="#1b2580">où va chaque cube</text>
+<rect x="350" y="125" width="200" height="74" rx="6" fill="#fff"/>
+<text x="366" y="156" font-size="17" text-anchor="start" fill="#1b2580" font-weight="700" font-family="ui-monospace,Consolas,monospace">animation/</text>
+<text x="366" y="181" font-size="15" text-anchor="start" fill="#1b2580">comment il y va</text>
+<rect x="350" y="210" width="200" height="74" rx="6" fill="#fff"/>
+<text x="366" y="241" font-size="17" text-anchor="start" fill="#1b2580" font-weight="700" font-family="ui-monospace,Consolas,monospace">materiaux/</text>
+<text x="366" y="266" font-size="15" text-anchor="start" fill="#1b2580">de quoi il est fait</text>
+<rect x="670" y="40" width="200" height="74" rx="6" fill="#1b2580"/>
+<text x="686" y="71" font-size="17" text-anchor="start" fill="#fff" font-weight="700" font-family="ui-monospace,Consolas,monospace">moteur/</text>
+<text x="686" y="96" font-size="15" text-anchor="start" fill="#fff">assemble l’image</text>
+<rect x="670" y="125" width="200" height="74" rx="6" fill="#1b2580"/>
+<text x="686" y="156" font-size="17" text-anchor="start" fill="#fff" font-weight="700" font-family="ui-monospace,Consolas,monospace">rendu/ objets/</text>
+<text x="686" y="181" font-size="15" text-anchor="start" fill="#fff">dessine en 3D</text>
+<rect x="670" y="210" width="200" height="74" rx="6" fill="#ff6a3d"/>
+<text x="686" y="241" font-size="17" text-anchor="start" fill="#1b2580" font-weight="700" font-family="ui-monospace,Consolas,monospace">fond/</text>
+<text x="686" y="266" font-size="15" text-anchor="start" fill="#1b2580">le décor, utilisable seul</text>
+<path d="M238 77H340" fill="none" stroke="#1b2580" stroke-width="2.5" marker-end="url(#p)" />
+<path d="M130 204V122" fill="none" stroke="#1b2580" stroke-width="2.5" marker-end="url(#p)" />
+<path d="M558 77H660" fill="none" stroke="#1b2580" stroke-width="2.5" marker-end="url(#p)" />
+<path d="M558 162L660 96" fill="none" stroke="#1b2580" stroke-width="2.5" marker-end="url(#p)" />
+<path d="M558 247L660 180" fill="none" stroke="#1b2580" stroke-width="2.5" marker-end="url(#p)" />
+</svg>

@@ -1,0 +1,15 @@
+# Mise en forme des shaders (.glsl) : npm run format
+Language: Cpp
+BasedOnStyle: Google
+ColumnLimit: 120
+IndentWidth: 2
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: true
+AllowShortBlocksOnASingleLine: Never
+AlwaysBreakTemplateDeclarations: false
+SpacesBeforeTrailingComments: 1
+ReflowComments: false
+SortIncludes: Never
+MaxEmptyLinesToKeep: 1
+PenaltyBreakAssignment: 200

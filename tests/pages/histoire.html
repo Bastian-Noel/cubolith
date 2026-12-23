@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" /><link rel="icon" href="data:," /><title>Essai d’une histoire</title
+  ><style>
+    body {
+      margin: 0;
+    }
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }</style
+  ><canvas id="stage"></canvas>
+  <main>
+    <section>Un</section>
+    <section>Deux</section>
+    <section>Trois</section>
+  </main>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js",
+        "cubolith": "/dist/cubolith.js",
+        "cubolith/fond": "/dist/fond.min.js"
+      }
+    }
+  </script>
+  <script type="module">
+    import { histoire } from 'cubolith';
+    const h = (window.h = histoire({ precharger: false }));
+    window.etapes = [];
+    h.page({ nom: 'Colonnes', type: 'colonnes', valeurs: [3, 5, 2, 7, 4] });
+    h.page({ nom: 'Anneau', type: 'anneau', n: 21, parts: [{ valeur: 60 }, { valeur: 40 }], association: 'auto' });
+    h.page({ nom: 'Nuée', type: 'nuee', n: 21, effet: 'tourbillon' });
+    h.on('etape', ({ index }) => window.etapes.push(index));
+    h.on('image', ({ pos }) => (window.pos = pos));
+    h.demarrer();
+    window.pret = 1;
+  </script>
+</html>

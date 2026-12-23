@@ -1,0 +1,534 @@
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('../polices/bricolage-grotesque.woff2') format('woff2');
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../polices/jetbrains-mono.woff2') format('woff2');
+  font-weight: 100 800;
+}
+:root {
+  --encre: #12343b;
+  --papier: #eaf0f1;
+  --filet: #c3d0d3;
+  --actif: #c8401a;
+  --doux: #4d6a72;
+  --mono: 13px/20px ui-monospace, 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / 370px minmax(0, 1fr) 280px;
+  grid-template-areas: 'tete tete tete' 'code scene reglages';
+  background: var(--papier);
+  color: var(--encre);
+  font:
+    400 15px/1.4 'Bricolage Grotesque',
+    system-ui,
+    sans-serif;
+}
+body.sans-code {
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 280px;
+  grid-template-areas: 'tete tete' 'scene reglages';
+}
+.sans-code #volet-code {
+  display: none;
+}
+h2 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+}
+h2 span {
+  font-weight: 400;
+  color: var(--doux);
+}
+a {
+  color: inherit;
+}
+
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+select,
+input[type='number'],
+input[type='text'] {
+  min-height: 32px;
+  border: 1px solid var(--filet);
+  border-radius: 3px;
+  background: #fff;
+  min-width: 0;
+}
+button {
+  padding: 3px 10px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  border-color: var(--encre);
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+button.fort {
+  background: var(--actif);
+  border-color: var(--actif);
+  color: #fff;
+  font-weight: 600;
+  min-width: 136px;
+}
+button[aria-pressed='true'],
+[aria-current='true'] {
+  background: var(--encre);
+  border-color: var(--encre);
+  color: #fff;
+}
+select,
+input[type='number'],
+input[type='text'] {
+  padding: 0 6px;
+}
+input[type='range'] {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--encre);
+}
+input[type='color'] {
+  width: 100%;
+  height: 32px;
+  padding: 2px;
+  border: 1px solid var(--filet);
+  border-radius: 3px;
+  background: #fff;
+}
+
+header {
+  grid-area: tete;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--filet);
+}
+nav {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+nav ol {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 3px;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+nav li {
+  flex: none;
+}
+nav select {
+  flex: none;
+  width: 84px;
+  align-self: center;
+}
+.gestes {
+  display: flex;
+  gap: 6px;
+}
+
+#volet-code {
+  grid-area: code;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-right: 1px solid var(--filet);
+  background: #fbfcfc;
+}
+.choix {
+  display: flex;
+  padding: 10px 12px;
+}
+.choix button {
+  flex: 1;
+  border-radius: 3px 0 0 3px;
+}
+.choix button + button {
+  margin-left: -1px;
+  border-radius: 0 3px 3px 0;
+}
+#editeur-code {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+#editeur-code pre,
+#editeur-code textarea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 4px 12px 16px 44px;
+  border: 0;
+  font: var(--mono);
+  white-space: pre;
+  tab-size: 2;
+  letter-spacing: 0;
+}
+#editeur-code pre {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr);
+  align-content: start;
+  overflow: hidden;
+  counter-reset: ligne;
+}
+#editeur-code pre div {
+  position: relative;
+  height: 20px;
+  counter-increment: ligne;
+}
+#editeur-code pre div::before {
+  content: counter(ligne);
+  position: absolute;
+  left: -40px;
+  width: 28px;
+  text-align: right;
+  color: #8da2a8;
+}
+#editeur-code pre .choisie {
+  background: #dfe9eb;
+  box-shadow: -8px 0 #dfe9eb;
+}
+#editeur-code pre .fausse {
+  background: #f8d5ca;
+}
+#editeur-code pre .change {
+  animation: change 0.9s ease-out;
+}
+@keyframes change {
+  from {
+    background: #ffdf9e;
+  }
+}
+#editeur-code textarea {
+  resize: none;
+  background: none;
+  color: transparent;
+  caret-color: var(--encre);
+  overflow: auto;
+  outline-offset: -3px;
+}
+#editeur-code textarea::selection {
+  background: #1d5fbf40;
+}
+.cle {
+  color: #1a4f8f;
+}
+.texte {
+  color: #256b34;
+}
+.nombre {
+  color: #a83312;
+}
+.mot {
+  color: #7a2c86;
+}
+.note {
+  color: #5d757c;
+}
+#note-code {
+  margin: 0;
+  padding: 8px 12px;
+  border-top: 1px solid var(--filet);
+  font-size: 14px;
+  color: var(--doux);
+}
+
+main {
+  grid-area: scene;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+#cadre {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  align-self: center;
+  width: 100%;
+  overflow: hidden;
+}
+#cadre[style*='aspect'] {
+  width: auto;
+  max-width: 100%;
+}
+#scene {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+}
+#scene.sur {
+  cursor: move;
+}
+#scene.tire {
+  cursor: grabbing;
+}
+#poignees {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+#poignees line {
+  stroke-width: 3;
+}
+#poignees g {
+  pointer-events: auto;
+  cursor: move;
+  touch-action: none;
+}
+#poignees .prise {
+  stroke: transparent;
+  stroke-width: 22;
+}
+#poignees text {
+  font-weight: 700;
+  font-size: 14px;
+  fill: var(--encre);
+  stroke: #fff;
+  stroke-width: 4;
+  paint-order: stroke;
+  pointer-events: none;
+}
+#aide {
+  margin: 0;
+  padding: 8px 14px;
+  font-size: 14px;
+  color: var(--doux);
+}
+#erreur {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 10px 14px;
+  background: #a32c0c;
+  color: #fff;
+}
+#erreur:empty {
+  display: none;
+}
+
+aside {
+  grid-area: reglages;
+  overflow-y: auto;
+  padding: 16px;
+  border-left: 1px solid var(--filet);
+}
+aside section {
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--filet);
+}
+.champ {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) 62px;
+  gap: 8px;
+  align-items: center;
+  margin: 6px 0;
+}
+.champ.large > :nth-child(2) {
+  grid-column: 2 / 4;
+}
+.deux {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.puces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.etages {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 8px;
+}
+#grille {
+  display: grid;
+  gap: 3px;
+}
+#grille button {
+  aspect-ratio: 1;
+  min-height: 0;
+  padding: 0;
+  touch-action: none;
+}
+.pas {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0;
+}
+.pas span {
+  display: grid;
+  grid-template-columns: 78px auto auto 1fr;
+  align-items: center;
+  gap: 4px;
+}
+.pas button {
+  width: 32px;
+  padding: 0;
+}
+#materiaux {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+#materiaux button {
+  aspect-ratio: 1;
+  min-height: 0;
+  padding: 0;
+  background: var(--teinte);
+}
+#materiaux button[aria-pressed='true'] {
+  background: var(--teinte);
+  box-shadow:
+    0 0 0 2px var(--papier),
+    0 0 0 4px var(--encre);
+}
+details {
+  margin-top: 10px;
+}
+summary {
+  min-height: 28px;
+  cursor: pointer;
+}
+#retirer {
+  margin-top: 6px;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 3px solid var(--actif);
+  outline-offset: 1px;
+}
+#scene:focus-visible {
+  outline-offset: -3px;
+}
+
+/* écran moyen : le code passe sous l'image */
+@media (max-width: 1180px) {
+  body {
+    grid-template: auto minmax(0, 1fr) 240px / minmax(0, 1fr) 270px;
+    grid-template-areas: 'tete tete' 'scene reglages' 'code reglages';
+  }
+  #volet-code {
+    border-right: 0;
+    border-top: 1px solid var(--filet);
+  }
+  #aide,
+  #note-code {
+    display: none;
+  }
+  .choix {
+    padding: 8px 12px;
+  }
+  .choix button {
+    flex: none;
+  }
+}
+/* téléphone : l'image reste en haut, le reste défile dessous */
+@media (max-width: 760px) {
+  html,
+  body {
+    height: auto;
+  }
+  body,
+  body.sans-code {
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px;
+  }
+  nav,
+  .gestes {
+    flex: 1 1 100%;
+  }
+  .gestes button {
+    flex: 1 1 auto;
+    padding: 3px 6px;
+  }
+  button.fort {
+    min-width: 0;
+  }
+  main {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    border-bottom: 1px solid var(--filet);
+    background: var(--papier);
+  }
+  #cadre {
+    flex: none;
+    height: 42vh;
+  }
+  #volet-code {
+    order: 3;
+    height: 380px;
+  }
+  aside {
+    border: 0;
+    overflow: visible;
+  }
+  button,
+  select,
+  input[type='number'],
+  input[type='text'],
+  input[type='color'],
+  summary {
+    min-height: 42px;
+  }
+  #editeur-code {
+    --mono: 16px/20px ui-monospace, Consolas, monospace;
+  }
+  .pas button {
+    width: 42px;
+  }
+  #grille {
+    max-width: 320px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #editeur-code pre .change {
+    animation: none;
+  }
+}

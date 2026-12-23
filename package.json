@@ -1,0 +1,92 @@
+{
+  "name": "cubolith",
+  "version": "0.5.0",
+  "description": "Des cubes en 3D pour raconter des données : glace, verre, métal, bois… dans une histoire qui défile ou dans n'importe quel bloc de page.",
+  "keywords": [
+    "3d",
+    "three",
+    "threejs",
+    "webgl",
+    "animation",
+    "dataviz",
+    "ice",
+    "cubes",
+    "scrollytelling",
+    "materials",
+    "charts"
+  ],
+  "license": "GPL-3.0-or-later",
+  "author": "Bastian NOEL",
+  "type": "module",
+  "main": "./dist/cubolith.min.js",
+  "module": "./dist/cubolith.min.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/cubolith.min.js",
+      "default": "./dist/cubolith.min.js"
+    },
+    "./fond": {
+      "types": "./dist/types/fond/index.d.ts",
+      "default": "./dist/fond.min.js"
+    },
+    "./dev": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/cubolith.js"
+    },
+    "./bundle": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/cubolith.bundle.min.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "construire": "node construire.mjs",
+    "surveiller": "node construire.mjs --surveiller",
+    "verifier": "tsc -p tsconfig.json --noEmit",
+    "format": "prettier --write .",
+    "format:verifier": "prettier --check .",
+    "site": "node outils/site.mjs",
+    "servir": "node outils/serveur.mjs",
+    "schemas": "node outils/schemas.mjs",
+    "captures": "node outils/captures.mjs",
+    "test": "node tests/unitaires/lancer.mjs",
+    "test:navigateur": "node tests/navigateur/lancer.mjs",
+    "prepublishOnly": "npm run construire && npm test",
+    "version": "node outils/version.mjs"
+  },
+  "peerDependencies": {
+    "@types/three": ">=0.139.0",
+    "three": ">=0.139.0"
+  },
+  "peerDependenciesMeta": {
+    "@types/three": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@types/three": "^0.170.0",
+    "esbuild": "^0.24.2",
+    "marked": "^15.0.12",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "three": "^0.170.0",
+    "typescript": "^5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Bastian-Noel/cubolith.git"
+  },
+  "homepage": "https://bastian-noel.github.io/cubolith/",
+  "bugs": "https://github.com/Bastian-Noel/cubolith/issues",
+  "unpkg": "./dist/cubolith.min.js",
+  "jsdelivr": "./dist/cubolith.min.js",
+  "sideEffects": false
+}

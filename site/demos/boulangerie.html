@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>La fournée de Lison : une démo de cubolith</title>
+    <meta name="description" content="Un tableau de bord : choisis un produit, les cubes se rangent autrement." />
+    <link rel="icon" href="../icone.svg" />
+    <link rel="stylesheet" href="../commun.css" />
+    <link rel="stylesheet" href="boulangerie.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "../lib/three.module.min.js",
+          "cubolith": "../lib/cubolith.min.js",
+          "cubolith/fond": "../lib/fond.min.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="barre">
+      <a href="../index.html#demos">Toutes les démos</a>
+      <span>Données inventées</span>
+      <a href="https://github.com/Bastian-Noel/cubolith/blob/main/site/demos/boulangerie.js">Voir le code</a>
+    </header>
+    <main>
+      <div class="titre">
+        <h1>La fournée de Lison</h1>
+        <p>Une semaine de ventes. Un cube vaut dix pièces.</p>
+      </div>
+      <div class="choix" role="group" aria-label="Produit" id="produits"></div>
+      <div id="scene"></div>
+      <div class="choix" role="group" aria-label="Affichage" id="vues"></div>
+      <dl>
+        <div>
+          <dt>Vendus dans la semaine</dt>
+          <dd id="total"></dd>
+        </div>
+        <div>
+          <dt>Meilleur jour</dt>
+          <dd id="meilleur"></dd>
+        </div>
+        <div>
+          <dt>Invendus</dt>
+          <dd id="invendus"></dd>
+        </div>
+      </dl>
+    </main>
+    <script type="module" src="boulangerie.js"></script>
+  </body>
+</html>

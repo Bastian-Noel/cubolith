@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" role="img" font-family="system-ui,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>La caméra : tour, hauteur, distance et décalage</title>
+<defs><marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b2580"/></marker><marker id="q" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff6a3d"/></marker></defs>
+<rect width="900" height="350" rx="10" fill="#e6ebff"/>
+<text x="225" y="48" font-size="20" text-anchor="middle" fill="#1b2580" font-weight="700">vue de dessus</text>
+<circle cx="225" cy="190" r="110" fill="none" stroke="#1b2580" stroke-width="2" stroke-dasharray="5 7"/>
+<rect x="200" y="165" width="50" height="50" fill="#4e6cf0"/>
+<path d="M225 300 L225 190 L303 268" fill="none" stroke="#1b2580" stroke-width="2"/>
+<circle cx="225" cy="300" r="7" fill="#1b2580"/><circle cx="303" cy="268" r="11" fill="#ff6a3d"/>
+<path d="M225 252A62 62 0 0 0 263 239" fill="none" stroke="#ff6a3d" stroke-width="2.5" marker-end="url(#q)" />
+<text x="318" y="274" font-size="17" text-anchor="start" fill="#1b2580" font-weight="700" font-family="ui-monospace,Consolas,monospace">tour: 45</text>
+<text x="660" y="48" font-size="20" text-anchor="middle" fill="#1b2580" font-weight="700">vue de côté</text>
+<path d="M500 262H850" stroke="#1b2580" stroke-width="2"/>
+<rect x="560" y="212" width="50" height="50" fill="#4e6cf0"/>
+<path d="M585 237 L790 119 M585 237H800" fill="none" stroke="#1b2580" stroke-width="2" stroke-dasharray="5 7"/><circle cx="790" cy="119" r="11" fill="#ff6a3d"/>
+<path d="M690 237A105 105 0 0 0 678 188" fill="none" stroke="#ff6a3d" stroke-width="2.5" marker-end="url(#q)" />
+<text x="704" y="212" font-size="17" text-anchor="start" fill="#1b2580" font-weight="700" font-family="ui-monospace,Consolas,monospace">hauteur: 30</text>
+<text x="500" y="300" font-size="16" text-anchor="start" fill="#1b2580">distance : hauteur de scène visible</text>
+<text x="500" y="326" font-size="16" text-anchor="start" fill="#1b2580">decalage : place de la scène dans l’image</text>
+</svg>

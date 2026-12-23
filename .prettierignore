@@ -1,0 +1,6 @@
+dist
+_site
+docs/images
+docs/schemas
+package-lock.json
+LICENSE

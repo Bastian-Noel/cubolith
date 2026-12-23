@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Le carnet de la ruche : une démo de cubolith</title>
+    <meta name="description" content="Une histoire qui défile : un an dans une ruche inventée, un cube pour 500 abeilles." />
+    <link rel="icon" href="../icone.svg" />
+    <link rel="stylesheet" href="../commun.css" />
+    <link rel="stylesheet" href="ruche.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "../lib/three.module.min.js",
+          "cubolith": "../lib/cubolith.min.js",
+          "cubolith/fond": "../lib/fond.min.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="barre">
+      <a href="../index.html#demos">Toutes les démos</a>
+      <span>Données inventées</span>
+      <a href="https://github.com/Bastian-Noel/cubolith/blob/main/site/demos/ruche.js">Voir le code</a>
+    </header>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <main>
+      <section>
+        <h1>Le carnet de la ruche</h1>
+        <p>Un an chez les abeilles de la ruche n°&nbsp;7. Un cube vaut 500 abeilles.</p>
+        <p class="aide">Fais défiler, ou utilise les flèches.</p>
+      </section>
+      <section>
+        <h2>Janvier, tout le monde se serre</h2>
+        <p>Il reste 9&nbsp;000 abeilles. Elles forment une grappe autour de la reine et se relaient pour ne pas geler.</p>
+      </section>
+      <section>
+        <h2>De mars à juillet, la ruche explose</h2>
+        <p>La reine pond jusqu’à 1&nbsp;800 œufs par jour. En juillet, elles sont 25&nbsp;000.</p>
+      </section>
+      <section>
+        <h2>L’été, on remplit les alvéoles</h2>
+        <p>Chaque alvéole pleine est fermée par un bouchon de cire. Survole-les pour voir ce qu’elles gardent.</p>
+      </section>
+      <section>
+        <h2>Septembre, on partage</h2>
+        <p>L’apiculteur ne prend qu’un pot sur trois. Le reste nourrit la ruche jusqu’au printemps.</p>
+      </section>
+      <section>
+        <h2>42&nbsp;kilos de miel</h2>
+        <p>La meilleure année du carnet.</p>
+        <button type="button" id="debut">Revenir en janvier</button>
+      </section>
+    </main>
+    <nav aria-label="Étapes"><ol id="etapes"></ol></nav>
+    <div id="bulles" aria-hidden="true"></div>
+    <script type="module" src="ruche.js"></script>
+  </body>
+</html>

@@ -1,0 +1,80 @@
+body {
+  background: #fff;
+  color: #1b1464;
+}
+.barre > :not(:last-child) {
+  color: #fff;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  min-height: 100vh;
+}
+#affiche {
+  position: relative;
+  color: #fff;
+}
+.mots {
+  position: absolute;
+  inset: auto var(--marge) 6vh;
+  pointer-events: none;
+}
+h1 {
+  font-size: clamp(56px, 11vw, 190px);
+  line-height: 0.82;
+  font-stretch: 75%;
+}
+.mots p {
+  font-size: clamp(18px, 1.8vw, 28px);
+  font-weight: 600;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 76px 28px 32px;
+}
+form p {
+  margin: 0;
+}
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  margin-bottom: 6px;
+  padding: 0;
+}
+fieldset button {
+  border-color: currentColor;
+}
+fieldset button[aria-pressed='true'] {
+  background: #1b1464;
+  color: #fff;
+}
+label input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  accent-color: #1b1464;
+}
+@media (max-width: 760px) {
+  main {
+    display: block;
+  }
+  #affiche {
+    height: 70vh;
+  }
+  form {
+    padding-top: 24px;
+  }
+}
+@media (max-width: 760px) {
+  .barre > :last-child {
+    color: #fff;
+  }
+}

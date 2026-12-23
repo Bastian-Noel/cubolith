@@ -1,0 +1,29 @@
+# À chaque modification : le format, les types, la construction, les tests sans navigateur et le site.
+# Les tests de navigateur demandent une carte graphique : lance-les chez toi avec « npm run test:navigateur ».
+name: Vérifier
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run format:verifier
+      - run: npm run verifier
+      - run: npm run construire
+      - run: npm test
+      - run: npm run site
+      - name: Le paquet npm contient ce qu'il faut
+        run: npm pack --dry-run --ignore-scripts

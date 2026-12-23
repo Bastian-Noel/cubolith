@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" role="img" font-family="system-ui,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>Avec un décalage, les cubes partent l’un après l’autre et arrivent tous à la fin du passage</title>
+<defs><marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b2580"/></marker><marker id="q" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff6a3d"/></marker></defs>
+<rect width="900" height="310" rx="10" fill="#e6ebff"/>
+<text x="260" y="40" font-size="17" text-anchor="start" fill="#1b2580">début du passage</text>
+<text x="820" y="40" font-size="17" text-anchor="end" fill="#1b2580">fin</text>
+<text x="40" y="106" font-size="17" text-anchor="start" fill="#1b2580" font-weight="700" font-family="ui-monospace,Consolas,monospace">decalage: 0</text>
+<rect x="260" y="60" width="560" height="17" fill="#2f45c4"/>
+<rect x="260" y="84" width="560" height="17" fill="#4e6cf0"/>
+<rect x="260" y="108" width="560" height="17" fill="#2f45c4"/>
+<rect x="260" y="132" width="560" height="17" fill="#4e6cf0"/>
+<text x="40" y="224" font-size="17" text-anchor="start" fill="#1b2580" font-weight="700" font-family="ui-monospace,Consolas,monospace">decalage: 0.6</text>
+<rect x="260" y="178" width="224" height="17" fill="#2f45c4"/>
+<rect x="372" y="202" width="224" height="17" fill="#4e6cf0"/>
+<rect x="484" y="226" width="224" height="17" fill="#2f45c4"/>
+<rect x="596" y="250" width="224" height="17" fill="#4e6cf0"/>
+<path d="M260 52V282M820 52V282" stroke="#1b2580" stroke-width="1.5" stroke-dasharray="4 6"/>
+</svg>

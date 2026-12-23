@@ -1,0 +1,81 @@
+/* Ce que partagent l'accueil, les démos et la documentation : les polices, les boutons, la barre des démos. */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('polices/bricolage-grotesque.woff2') format('woff2');
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('polices/jetbrains-mono.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+}
+:root {
+  --marge: clamp(18px, 4vw, 64px);
+  --texte: 'Bricolage Grotesque', system-ui, sans-serif;
+  --code: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 400 17px/1.5 var(--texte);
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+p {
+  margin: 14px 0;
+  text-wrap: pretty;
+}
+code {
+  font-family: var(--code);
+  font-size: 0.88em;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+button {
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1.5px solid transparent;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: 600 16px/1.2 var(--texte);
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.barre {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+  display: flex;
+  gap: 24px;
+  padding: 16px var(--marge);
+  font-size: 15px;
+}
+.barre span {
+  margin-right: auto;
+  opacity: 0.75;
+}
+@media (max-width: 600px) {
+  .barre {
+    gap: 16px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>L’atelier kintsugi : une démo de cubolith</title>
+    <meta name="description" content="Un objet à tourner à la souris, à casser d’un clic et à réparer à l’or." />
+    <link rel="icon" href="../icone.svg" />
+    <link rel="stylesheet" href="../commun.css" />
+    <link rel="stylesheet" href="kintsugi.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "../lib/three.module.min.js",
+          "cubolith": "../lib/cubolith.min.js",
+          "cubolith/fond": "../lib/fond.min.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="barre">
+      <a href="../index.html#demos">Toutes les démos</a>
+      <span>Données inventées</span>
+      <a href="https://github.com/Bastian-Noel/cubolith/blob/main/site/demos/kintsugi.js">Voir le code</a>
+    </header>
+    <main>
+      <div id="scene" tabindex="0" role="application" aria-label="Le vase. Flèches : tourner. Entrée : casser un morceau."></div>
+      <div class="texte">
+        <h1>L’atelier kintsugi</h1>
+        <p>
+          Au Japon, on répare la porcelaine avec de l’or, pour que la cassure se voie. Clique sur le vase pour le casser, glisse pour le
+          tourner.
+        </p>
+        <p id="compte" role="status"></p>
+        <button type="button" id="reparer">Réparer à l’or</button>
+        <button type="button" id="neuf">Prendre un vase neuf</button>
+      </div>
+    </main>
+    <script type="module" src="kintsugi.js"></script>
+  </body>
+</html>

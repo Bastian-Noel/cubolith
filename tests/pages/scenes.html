@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" /><link rel="icon" href="data:," /><title>Essai des scènes</title>
+  <style>
+    body {
+      margin: 0;
+      font: 14px sans-serif;
+    }
+    .g {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 8px;
+    }
+    .g > div {
+      height: 300px;
+    }
+    h1 {
+      margin: 8px;
+    }
+    #loin {
+      margin-top: 3000px;
+      height: 200px;
+    }
+  </style>
+  <h1>Plusieurs scènes</h1>
+  <div class="g">
+    <div id="a"></div>
+    <div id="b"></div>
+    <div id="c"></div>
+    <div id="d"></div>
+    <div id="e"></div>
+    <div id="f"></div>
+  </div>
+  <div id="loin"></div>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js",
+        "cubolith": "/dist/cubolith.js",
+        "cubolith/fond": "/dist/fond.min.js"
+      }
+    }
+  </script>
+  <script type="module">
+    import { scene } from 'cubolith';
+    const cam = { tour: 30, hauteur: 22 };
+    const S = (window.S = {});
+    S.a = scene('#a', {
+      type: 'colonnes',
+      nom: 'Ventes',
+      valeurs: [3, 5, 2, 7, 4],
+      materiau: 'bois',
+      camera: cam,
+      survol: ({ valeur }) => valeur + ' ventes',
+    });
+    S.b = scene('#b', {
+      type: 'anneau',
+      nom: 'Énergie',
+      parts: [
+        { nom: 'éolien', valeur: 30, couleur: '#2fa75a' },
+        { nom: 'gaz', valeur: 50, materiau: 'metal' },
+        { nom: 'solaire', valeur: 20, materiau: 'or' },
+      ],
+      camera: { tour: 20, hauteur: 45 },
+    });
+    S.c = scene('#c', {
+      type: 'texte',
+      mot: '−17',
+      materiau: 'neon',
+      camera: { tour: 10, hauteur: 10 },
+      couleurs: { fond: ['#1a1440', '#0a0820'], encre: '#ffffff' },
+    });
+    S.d = scene('#d', {
+      type: 'surface',
+      valeurs: Array.from({ length: 9 }, (_, z) => Array.from({ length: 9 }, (_, x) => 3 + 2.5 * Math.sin(x * 0.8) * Math.cos(z * 0.7))),
+      camera: { tour: 35, hauteur: 32 },
+      seuil: 5,
+    });
+    S.e = scene(
+      '#e',
+      [
+        { type: 'matrice', nom: 'un', groupes: [{ nom: 'g', matrice: '####/####/####', taille: 0.8 }], camera: cam },
+        {
+          type: 'libre',
+          nom: 'deux',
+          places: Array.from({ length: 24 }, (_, i) => [Math.cos(i / 3) * 2, i / 8 - 1.5, Math.sin(i / 3) * 2]),
+          materiau: 'verre',
+          camera: cam,
+        },
+      ],
+      { fond: false },
+    );
+    S.f = scene('#f', { type: 'nuee', n: 20, camera: cam });
+    S.loin = scene('#loin', { type: 'nuee', n: 5 });
+    window.pret = 1;
+  </script>
+</html>

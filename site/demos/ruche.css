@@ -1,0 +1,89 @@
+html {
+  background: #ffcf3f;
+  scrollbar-width: none;
+}
+body {
+  color: #3a2100;
+}
+/* La page défile sous une scène fixe : la barre reste fixe aussi. */
+.barre {
+  position: fixed;
+}
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+main section {
+  position: fixed;
+  left: var(--marge);
+  bottom: 16vh;
+  width: min(400px, 40vw);
+  opacity: 0;
+  visibility: hidden;
+}
+main section.visible {
+  visibility: visible;
+}
+h1 {
+  font-size: clamp(44px, 6.4vw, 104px);
+}
+h2 {
+  font-size: clamp(30px, 3.4vw, 54px);
+}
+.aide {
+  font-weight: 600;
+}
+#debut {
+  margin-top: 20px;
+  background: #3a2100;
+  color: #fff;
+}
+nav {
+  position: fixed;
+  right: var(--marge);
+  top: 50%;
+  translate: 0 -50%;
+}
+nav ol {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Une alvéole par étape. */
+nav button {
+  display: block;
+  width: 30px;
+  height: 34px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: #3a210038;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+nav button:hover {
+  background: #3a210080;
+}
+nav button[aria-current] {
+  background: #3a2100;
+}
+.lab {
+  position: fixed;
+  left: 0;
+  top: 0;
+  padding: 5px 10px;
+  background: #3a2100;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  main section {
+    bottom: 40px;
+    width: calc(100vw - var(--marge) * 2 - 44px);
+  }
+}

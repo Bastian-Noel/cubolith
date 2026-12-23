@@ -1,0 +1,59 @@
+# Quand une version est créée sur GitHub : construit, teste, joint les fichiers minifiés, puis envoie le paquet sur npm.
+# jsDelivr reprend tout seul ce qui est sur npm.
+#
+# Tant que la variable de dépôt NPM_ACTIF ne vaut pas « oui », rien n'est envoyé sur npm.
+# La mise en route est expliquée dans CONTRIBUTING.md.
+name: npm
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch: # à la main : construit et teste, sans rien envoyer
+
+permissions:
+  contents: write # joindre les fichiers à la version
+  id-token: write # se présenter à npm sans mot de passe
+
+jobs:
+  paquet:
+    runs-on: ubuntu-latest
+    env:
+      ENVOYER: ${{ github.event_name == 'release' && vars.NPM_ACTIF == 'oui' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run verifier
+      - run: npm run construire
+      - run: npm test
+
+      - name: L'étiquette et package.json disent la même version
+        if: github.event_name == 'release'
+        env:
+          ETIQUETTE: ${{ github.event.release.tag_name }}
+        run: test "$ETIQUETTE" = "v$(node -p "require('./package.json').version")"
+
+      - name: Montrer ce que contient le paquet
+        run: npm pack --dry-run --ignore-scripts
+
+      - name: Joindre les fichiers minifiés à la version
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ETIQUETTE: ${{ github.event.release.tag_name }}
+        run: gh release upload "$ETIQUETTE" dist/*.min.js --clobber
+
+      - name: Envoyer sur npm
+        if: env.ENVOYER == 'true'
+        run: npm publish --ignore-scripts
+
+      - name: Attendre que jsDelivr serve la version
+        if: env.ENVOYER == 'true'
+        run: |
+          adresse="https://cdn.jsdelivr.net/npm/cubolith@$(node -p "require('./package.json').version")/dist/cubolith.min.js"
+          curl --fail --silent --show-error --output /dev/null --retry 12 --retry-delay 10 --retry-all-errors "$adresse"
+          echo "Disponible : $adresse" >> "$GITHUB_STEP_SUMMARY"

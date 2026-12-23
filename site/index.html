@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>cubolith : des cubes en 3D pour raconter des données</title>
+    <meta
+      name="description"
+      content="Une bibliothèque JavaScript libre pour raconter des données avec des cubes en 3D : 16 formes, 14 matériaux, des passages animés."
+    />
+    <link rel="icon" href="icone.svg" />
+    <link rel="stylesheet" href="commun.css" />
+    <link rel="stylesheet" href="accueil.css" />
+    <script type="importmap">
+      { "imports": { "three": "./lib/three.module.min.js", "cubolith": "./lib/cubolith.min.js" } }
+    </script>
+  </head>
+  <body>
+    <header class="ouverture">
+      <div id="scene"></div>
+      <nav aria-label="Site">
+        <a href="docs/index.html">Documentation</a>
+        <a href="#demos">Démos</a>
+        <a href="catalogue/index.html">Catalogue</a>
+        <a href="catalogue/editeur.html">Éditeur</a>
+        <a href="https://github.com/Bastian-Noel/cubolith">GitHub</a>
+      </nav>
+      <div class="phrase">
+        <h1>Des cubes en 3D pour raconter des données</h1>
+        <form aria-label="Essaie : change le code, la scène suit">
+          <span>scene('#bloc', {</span>
+          <label
+            >type:
+            <select id="forme" aria-label="Forme"></select
+            >,</label
+          >
+          <label
+            >materiau:
+            <select id="materiau" aria-label="Matériau"></select
+            >,</label
+          >
+          <label
+            >effet:
+            <select id="effet" aria-label="Effet du passage"></select
+          ></label>
+          <span>});</span>
+        </form>
+      </div>
+    </header>
+
+    <main>
+      <section class="idee">
+        <h2>Tu décris où vont les cubes. La lib s’occupe du voyage.</h2>
+        <p>
+          Donne une liste de valeurs, un dessin en texte ou des places à la main. D’une page à l’autre, chaque cube glisse, se casse, fond
+          ou change de matière pour rejoindre sa nouvelle place.
+        </p>
+        <p>Les titres, les boutons, le défilement et le son restent dans ton code : cubolith ne dessine jamais d’interface à ta place.</p>
+        <img
+          src="images/readme/lectures.webp"
+          width="460"
+          height="380"
+          alt="Les mêmes cubes deviennent des colonnes, un anneau puis un paysage"
+        />
+      </section>
+
+      <section id="demos">
+        <h2>Six démos, six façons d’interagir</h2>
+        <ul>
+          <li class="ruche">
+            <a href="demos/ruche.html"
+              ><h3>Le carnet de la ruche</h3>
+              <p>Fais défiler un an chez les abeilles.</p></a
+            >
+            <img src="images/demos/ruche.webp" alt="" />
+          </li>
+          <li class="boulangerie">
+            <a href="demos/boulangerie.html"
+              ><h3>La fournée de Lison</h3>
+              <p>Change de produit et de lecture d’un clic.</p></a
+            >
+            <img src="images/demos/boulangerie.webp" alt="" />
+          </li>
+          <li class="volcan">
+            <a href="demos/volcan.html"
+              ><h3>Le Morbas en direct</h3>
+              <p>Règle le seuil, déclenche une secousse.</p></a
+            >
+            <img src="images/demos/volcan.webp" alt="" />
+          </li>
+          <li class="kintsugi">
+            <a href="demos/kintsugi.html"
+              ><h3>L’atelier kintsugi</h3>
+              <p>Tourne un vase, casse-le, répare-le à l’or.</p></a
+            >
+            <img src="images/demos/kintsugi.webp" alt="" />
+          </li>
+          <li class="phare">
+            <a href="demos/phare.html"
+              ><h3>Construire un phare</h3>
+              <p>Monte-le pas à pas, au clavier ou tout seul.</p></a
+            >
+            <img src="images/demos/phare.webp" alt="" />
+          </li>
+          <li class="crete">
+            <a href="demos/crete.html"
+              ><h3>Les Crêtes sonores</h3>
+              <p>Règle une affiche faite du fond seul, sans cube.</p></a
+            >
+          </li>
+        </ul>
+        <p>Les données et les lieux des démos sont inventés.</p>
+      </section>
+
+      <section class="installer">
+        <h2>Un bloc, une ligne, une scène</h2>
+        <pre tabindex="0"><code>npm install cubolith three</code></pre>
+        <p>
+          Le paquet n’est pas encore sur npm : en attendant,
+          <a href="https://github.com/Bastian-Noel/cubolith/blob/main/CONTRIBUTING.md">construis-le depuis le dépôt</a>.
+        </p>
+        <pre tabindex="0"><code>import { scene } from 'cubolith';
+
+const s = scene('#ventes', {
+  type: 'colonnes',
+  valeurs: [3, 5, 2, 7, 4],
+  materiau: 'bois',
+});
+
+// plus tard : les cubes glissent vers leur nouvelle place
+s.donnees(0, { valeurs: [4, 4, 6, 2, 8] });</code></pre>
+        <p>
+          <a href="docs/demarrer.html">Commencer pas à pas</a>, <a href="catalogue/index.html">voir chaque forme</a> ou
+          <a href="catalogue/editeur.html">placer ses cubes à la souris</a>.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <p>
+        cubolith est un logiciel libre de Bastian NOEL, sous
+        <a href="https://www.gnu.org/licenses/gpl-3.0.html">licence GNU GPL v3 ou ultérieure</a>.
+      </p>
+    </footer>
+    <script type="module" src="accueil.js"></script>
+  </body>
+</html>

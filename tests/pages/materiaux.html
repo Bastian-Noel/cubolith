@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" /><link rel="icon" href="data:," /><title>Matériaux</title
+  ><style>
+    body {
+      margin: 0;
+    }
+    #m {
+      height: 100vh;
+    }
+  </style>
+  <div id="m"></div>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js",
+        "cubolith": "/dist/cubolith.js",
+        "cubolith/fond": "/dist/fond.min.js"
+      }
+    }
+  </script>
+  <script type="module">
+    import { scene } from 'cubolith';
+    const Q = new URLSearchParams(location.search),
+      sombre = Q.has('sombre'),
+      etat = Q.get('etat'),
+      casse = +(Q.get('brk') ?? 0.6),
+      COL = +(Q.get('col') ?? 5);
+    const N = Q.get('noms')?.split(',') ?? [
+      'glace',
+      'verre',
+      'gelee',
+      'metal',
+      'or',
+      'cuivre',
+      'bois',
+      'pierre',
+      'porcelaine',
+      'plastique',
+      'carton',
+      'neige',
+      'braise',
+      'neon',
+    ];
+    const page = {
+      type: 'essai',
+      camera: { tour: 25, hauteur: 18 },
+      materiau: i => N[i],
+      couleurs: sombre ? { fond: ['#2a2350', '#0b0a1e'], encre: '#fff' } : { fond: ['#e9f3f8', '#b9d2e2'] },
+    };
+    window.s = scene('#m', page, {
+      types: {
+        essai: () => ({
+          besoin: () => N.length,
+          calme: 1,
+          place(i, s) {
+            if (i >= N.length) return;
+            s.p.set(((i % COL) - (COL - 1) / 2) * 1.25, ((Math.ceil(N.length / COL) - 1) / 2 - ((i / COL) | 0)) * 1.2, 0);
+            s.s.setScalar(0.92);
+            if (etat === 'chaud') s.hot = 0.75;
+            if (etat === 'casse') s.brk = casse;
+            if (etat === 'eclat') s.raw = 1;
+            if (etat === 'givre') s.pale = 1;
+            if (etat === 'fonte') s.melt = 0.9;
+          },
+        }),
+      },
+    });
+    window.pret = 1;
+  </script>
+</html>

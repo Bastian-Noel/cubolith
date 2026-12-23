@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" /><link rel="icon" href="data:," /><title>Relief et lames</title
+  ><style>
+    body {
+      margin: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 100vh;
+    }
+  </style>
+  <div id="a"></div>
+  <div id="b"></div>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js",
+        "cubolith": "/dist/cubolith.js",
+        "cubolith/fond": "/dist/fond.min.js"
+      }
+    }
+  </script>
+  <script type="module">
+    import { scene } from 'cubolith';
+    const etoile = Array.from({ length: 10 }, (_, i) => {
+      const a = (i * Math.PI) / 5,
+        r = i % 2 ? 0.55 : 1;
+      return [Math.sin(a) * r, Math.cos(a) * r];
+    });
+    window.S = {
+      a: scene('#a', {
+        type: 'relief',
+        nom: 'Étoile',
+        contour: etoile,
+        niveaux: [40, 30, 20, 10],
+        camera: { tour: 20, hauteur: 40, distance: 9 },
+      }),
+      b: scene('#b', {
+        type: 'lames',
+        nom: 'Dix ans',
+        valeurs: Array.from({ length: 3652 }, (_, i) => -Math.cos((i / 365.25) * 2 * Math.PI)),
+        debut: '2010-01-01',
+        camera: { tour: 25, hauteur: 28, distance: 12 },
+      }),
+    };
+    window.pret = 1;
+  </script>
+</html>

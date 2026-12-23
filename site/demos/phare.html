@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Construire un phare : une démo de cubolith</title>
+    <meta name="description" content="Un montage pas à pas, joué par une horloge, au clavier ou aux boutons." />
+    <link rel="icon" href="../icone.svg" />
+    <link rel="stylesheet" href="../commun.css" />
+    <link rel="stylesheet" href="phare.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "../lib/three.module.min.js",
+          "cubolith": "../lib/cubolith.min.js",
+          "cubolith/fond": "../lib/fond.min.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="barre">
+      <a href="../index.html#demos">Toutes les démos</a>
+      <span>Données inventées</span>
+      <a href="https://github.com/Bastian-Noel/cubolith/blob/main/site/demos/phare.js">Voir le code</a>
+    </header>
+    <main>
+      <div id="scene"></div>
+      <div class="notice">
+        <h1>Construire un phare</h1>
+        <ol id="etapes"></ol>
+        <div class="commandes">
+          <button type="button" id="avant">Précédente</button>
+          <button type="button" id="jouer">Tout monter</button>
+          <button type="button" id="apres">Suivante</button>
+        </div>
+        <p>Au clavier : flèches gauche et droite, espace pour lancer.</p>
+      </div>
+    </main>
+    <script type="module" src="phare.js"></script>
+  </body>
+</html>

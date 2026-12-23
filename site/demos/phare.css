@@ -1,0 +1,91 @@
+body {
+  background: #1d4fae;
+  color: #fff;
+}
+#scene {
+  position: fixed;
+  inset: 0;
+}
+.notice {
+  position: relative;
+  width: min(400px, 38vw);
+  padding: 14vh 0 32px var(--marge);
+}
+h1 {
+  font-size: clamp(36px, 4.8vw, 76px);
+}
+ol {
+  margin: 28px 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+}
+li {
+  counter-increment: etape;
+}
+li button {
+  display: grid;
+  grid-template-columns: 2ch 1fr;
+  gap: 12px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+li button::before {
+  content: counter(etape);
+}
+li button:hover {
+  background: #ffffff26;
+}
+li.faite button {
+  font-weight: 700;
+}
+li button[aria-current] {
+  background: #fff;
+  color: #1d4fae;
+}
+.commandes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.commandes button {
+  border-color: currentColor;
+}
+#jouer {
+  background: #fff;
+  color: #1d4fae;
+}
+button:disabled {
+  opacity: 0.4;
+}
+@media (max-width: 760px) {
+  main {
+    min-height: 100vh;
+    display: flex;
+  }
+  #scene {
+    bottom: 340px;
+  }
+  .notice {
+    width: auto;
+    margin-top: auto;
+    padding: 0 var(--marge) 20px;
+  }
+  h1 {
+    font-size: 30px;
+  }
+  ol {
+    margin: 10px 0;
+  }
+  li button {
+    padding: 3px 8px;
+    min-height: 32px;
+  }
+  .notice p {
+    display: none;
+  }
+}

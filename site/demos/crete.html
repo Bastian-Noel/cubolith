@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Les Crêtes sonores : une démo de cubolith</title>
+    <meta name="description" content="Une affiche vivante faite seulement avec le module de fond, sans aucun cube." />
+    <link rel="icon" href="../icone.svg" />
+    <link rel="stylesheet" href="../commun.css" />
+    <link rel="stylesheet" href="crete.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "../lib/three.module.min.js",
+          "cubolith": "../lib/cubolith.min.js",
+          "cubolith/fond": "../lib/fond.min.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="barre">
+      <a href="../index.html#demos">Toutes les démos</a>
+      <span>Données inventées</span>
+      <a href="https://github.com/Bastian-Noel/cubolith/blob/main/site/demos/crete.js">Voir le code</a>
+    </header>
+    <main>
+      <div id="affiche">
+        <div class="mots">
+          <h1>Les Crêtes sonores</h1>
+          <p>Trois nuits de concerts en altitude<br />Col du Vantour, 18 au 20 juillet</p>
+        </div>
+      </div>
+      <form>
+        <p>L’affiche n’est faite que du module <code>cubolith/fond</code>. Clique dedans pour lancer une onde.</p>
+        <fieldset id="motifs"><legend>Motif</legend></fieldset>
+        <fieldset id="nuits"><legend>Nuit</legend></fieldset>
+        <label>Finesse <input type="range" name="nombre" min="8" max="60" value="30" /></label>
+        <label>Épaisseur <input type="range" name="epaisseur" min="0.4" max="4" step="0.1" value="1.6" /></label>
+        <label>Taille des collines <input type="range" name="echelle" min="0.5" max="2.5" step="0.1" value="1.2" /></label>
+        <label>Vitesse <input type="range" name="vitesse" min="0" max="5" step="0.1" value="1.4" /></label>
+      </form>
+    </main>
+    <script type="module" src="crete.js"></script>
+  </body>
+</html>

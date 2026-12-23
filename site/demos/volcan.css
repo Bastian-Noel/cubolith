@@ -1,0 +1,70 @@
+body {
+  background: #1f0b2e;
+  color: #ffe9dc;
+}
+main {
+  position: relative;
+  min-height: 100vh;
+  padding: 72px var(--marge) 32px;
+  display: flex;
+  flex-direction: column;
+}
+main > :not(#scene) {
+  position: relative;
+  z-index: 1;
+}
+#scene {
+  position: absolute !important;
+  inset: 0;
+}
+h1 {
+  font-size: clamp(40px, 7vw, 112px);
+  pointer-events: none;
+}
+#etat {
+  margin: 12px 0 auto;
+  font-size: 20px;
+}
+#etat.alerte {
+  color: #ffb27a;
+  font-weight: 700;
+}
+form {
+  display: grid;
+  grid-template-columns: minmax(160px, 320px) auto auto;
+  align-items: center;
+  gap: 6px 14px;
+  justify-content: start;
+}
+label {
+  grid-column: 1 / -1;
+}
+output {
+  font-weight: 700;
+}
+input {
+  width: 100%;
+  accent-color: #ff6a3d;
+}
+form button {
+  border-color: currentColor;
+}
+#secousse {
+  background: #ff6a3d;
+  border-color: #ff6a3d;
+  color: #1f0b2e;
+}
+.glace-bulles .lab {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 5px 10px;
+  background: #ffe9dc;
+  color: #1f0b2e;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  form {
+    grid-template-columns: 1fr;
+  }
+}

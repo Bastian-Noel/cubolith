@@ -1,0 +1,52 @@
+body {
+  background: #9fd3c1;
+  color: #0b3a31;
+}
+#scene {
+  position: fixed;
+  inset: 0;
+  cursor: grab;
+  touch-action: none;
+}
+#scene.tourne {
+  cursor: grabbing;
+}
+.texte {
+  position: relative;
+  width: min(420px, 38vw);
+  padding: 22vh 0 40px var(--marge);
+  pointer-events: none;
+}
+.texte button {
+  pointer-events: auto;
+  margin: 0 6px 8px 0;
+  border-color: currentColor;
+}
+#reparer {
+  background: #0b3a31;
+  color: #fff;
+}
+#reparer:disabled {
+  opacity: 0.35;
+}
+h1 {
+  font-size: clamp(38px, 5.4vw, 86px);
+}
+#compte {
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  #scene {
+    bottom: 300px;
+  }
+  .texte {
+    width: auto;
+    margin-top: auto;
+    padding: 0 var(--marge) 24px;
+  }
+}

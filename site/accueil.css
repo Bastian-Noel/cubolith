@@ -1,0 +1,234 @@
+:root {
+  --encre: #1b2580;
+  --clair: #e6ebff;
+}
+body {
+  background: #fff;
+  color: var(--encre);
+}
+.ouverture {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px var(--marge) 44px;
+  background: var(--clair);
+  pointer-events: none;
+}
+.ouverture > :not(#scene) {
+  position: relative;
+  z-index: 1;
+}
+.ouverture a,
+.ouverture form {
+  pointer-events: auto;
+}
+#scene {
+  position: absolute !important;
+  inset: 0;
+  pointer-events: auto;
+}
+.nuit .ouverture {
+  color: #fff;
+}
+.ouverture nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  font-weight: 600;
+}
+.ouverture nav a {
+  text-decoration: none;
+}
+.ouverture nav a:hover {
+  text-decoration: underline;
+}
+h1 {
+  max-width: 13ch;
+  font-size: clamp(38px, 5vw, 80px);
+}
+.phrase {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px 48px;
+}
+/* Le code se lit comme du code et se règle comme un formulaire. */
+form {
+  display: grid;
+  padding: 20px 24px;
+  background: var(--encre);
+  color: #fff;
+  font: 500 clamp(15px, 1.35vw, 20px)/1.7 var(--code);
+}
+.nuit form {
+  background: #fff;
+  color: var(--encre);
+}
+form label {
+  padding-left: 2ch;
+}
+form select {
+  margin: 2px 0;
+  padding: 2px 4px;
+  border: 0;
+  border-bottom: 2px solid #ff8a5c;
+  background: none;
+  color: #ffc2a6;
+  font: inherit;
+  cursor: pointer;
+}
+.nuit form select {
+  color: #b8370f;
+}
+form option {
+  background: #fff;
+  color: var(--encre);
+}
+h2 {
+  max-width: 20ch;
+  font-size: clamp(32px, 4.4vw, 68px);
+}
+main section {
+  padding: 110px var(--marge);
+}
+.idee {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 0 48px;
+}
+.idee h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 28px;
+}
+.idee p {
+  grid-column: 1;
+  max-width: 58ch;
+  font-size: 20px;
+}
+.idee img {
+  grid-area: 2 / 2 / span 3;
+  width: 100%;
+  height: auto;
+  margin-top: -40px;
+}
+#demos ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 96px 28px;
+  margin: 120px 0 40px;
+  padding: 0;
+  list-style: none;
+}
+#demos li {
+  position: relative;
+  min-height: 300px;
+  background: var(--fond);
+  color: var(--trait);
+}
+#demos li a {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px 28px;
+  text-decoration: none;
+}
+#demos h3 {
+  max-width: 9ch;
+  font-size: clamp(28px, 3vw, 46px);
+}
+#demos li p {
+  max-width: 24ch;
+  margin: 10px 0 0;
+}
+#demos li a:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+}
+/* L'objet dépasse de sa case, en haut à droite. */
+#demos li img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 68%;
+  height: calc(100% + 80px);
+  object-fit: contain;
+  object-position: right bottom;
+}
+.ruche {
+  --fond: #ffc21f;
+  --trait: #3a2100;
+}
+.boulangerie {
+  --fond: #ffc4d0;
+  --trait: #560d2c;
+}
+.volcan {
+  --fond: #34124a;
+  --trait: #ffe9dc;
+}
+.kintsugi {
+  --fond: #8ccab5;
+  --trait: #0b3a31;
+}
+.phare {
+  --fond: #1d4fae;
+  --trait: #fff;
+}
+#demos .crete {
+  --trait: #fff;
+  background: #7a1f6b url('images/demos/crete.webp') center / cover;
+}
+.installer {
+  display: grid;
+  gap: 20px;
+  background: var(--clair);
+}
+.installer > * {
+  max-width: 780px;
+}
+pre {
+  overflow-x: auto;
+  margin: 0;
+  padding: 18px 22px;
+  background: var(--encre);
+  color: #fff;
+  font: 400 16px/1.6 var(--code);
+}
+pre code {
+  font-size: 1em;
+}
+footer {
+  padding: 28px var(--marge);
+}
+@media (max-width: 760px) {
+  main section {
+    padding: 72px var(--marge);
+  }
+  .idee,
+  #demos ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* La case étroite : l'objet au-dessus, le texte dessous. */
+  #demos li {
+    min-height: 400px;
+  }
+  #demos li img {
+    top: -40px;
+    bottom: auto;
+    width: 80%;
+    height: 300px;
+  }
+  .idee img {
+    grid-area: auto;
+    margin: 0;
+  }
+  form {
+    width: 100%;
+  }
+}
