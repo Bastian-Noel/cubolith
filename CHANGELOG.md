@@ -2,6 +2,18 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.5.1] : la page npm à jour
+
+Le code de la bibliothèque ne change pas.
+
+### Corrigé
+
+- Le `README.md` et la documentation ne disent plus que le paquet manque sur npm.
+
+### Modifié
+
+- Les versions partent maintenant toutes seules sur npm quand elles sont créées sur GitHub.
+
 ## [0.5.0] : le fond à part et la première version sur GitHub
 
 ### Ajouté
