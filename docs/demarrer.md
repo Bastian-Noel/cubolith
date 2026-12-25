@@ -6,8 +6,6 @@
 npm install cubolith three
 ```
 
-> Le paquet n’est pas encore sur npm. En attendant, clone [le dépôt](https://github.com/Bastian-Noel/cubolith), lance `npm install` puis `npm run construire`, et prends les fichiers de `dist/`.
-
 Three.js (0.139 ou plus récent) dessine la 3D ; il reste à part pour ne pas être chargé deux fois. En TypeScript, ajoute aussi `@types/three`.
 
 Sans outil de compilation, copie `cubolith.min.js` à côté de ta page et déclare les deux adresses :

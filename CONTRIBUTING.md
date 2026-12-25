@@ -45,7 +45,7 @@ L’action [npm](.github/workflows/npm.yml) construit, teste et joint les fichie
 
 À faire une seule fois, dans cet ordre, par la personne qui possède le paquet :
 
-1. Envoie la version 0.5.0 depuis ton ordinateur : `npm login`, puis `npm publish`. Retire ensuite la phrase « pas encore sur npm » du `README.md`, de `docs/demarrer.md` et de `site/index.html`.
+1. Envoie la version 0.5.0 depuis ton ordinateur : `npm login`, puis `npm publish`.
 2. Sur GitHub, crée la version `v0.5.0` : l’étiquette se crée au même moment. Les fichiers minifiés s’y ajoutent tout seuls.
 3. Juste avant la version suivante, sur npmjs.com, dans les réglages du paquet, ajoute un « Trusted Publisher » GitHub Actions : dépôt `Bastian-Noel/cubolith`, fichier `npm.yml`. Aucun jeton n’est à copier. npm annule ce réglage s’il n’a pas servi dans les deux jours.
 4. Sur GitHub, crée la variable de dépôt `NPM_ACTIF` avec la valeur `oui` (Settings, Secrets and variables, Actions, Variables).

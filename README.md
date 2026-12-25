@@ -73,9 +73,6 @@ npm install cubolith three
 </script>
 ```
 
-> [!NOTE]
-> La première version n’est pas encore sur npm. En attendant, clone ce dépôt et lance `npm install`, puis `npm run construire` : les fichiers minifiés sont dans `dist/`.
-
 > [!TIP]
 > L’[éditeur de vues](https://bastian-noel.github.io/cubolith/catalogue/editeur.html) écrit ce code pour toi : glisse les blocs, tourne la caméra, copie.
 
