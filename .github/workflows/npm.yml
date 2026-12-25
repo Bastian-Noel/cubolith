@@ -54,6 +54,7 @@ jobs:
       - name: Attendre que jsDelivr serve la version
         if: env.ENVOYER == 'true'
         run: |
+          # npm met quelques minutes à traiter un paquet : on essaie toutes les 10 secondes, pendant 15 minutes au plus
           adresse="https://cdn.jsdelivr.net/npm/cubolith@$(node -p "require('./package.json').version")/dist/cubolith.min.js"
-          curl --fail --silent --show-error --output /dev/null --retry 12 --retry-delay 10 --retry-all-errors "$adresse"
+          curl --fail --silent --show-error --output /dev/null --retry 90 --retry-delay 10 --retry-all-errors "$adresse"
           echo "Disponible : $adresse" >> "$GITHUB_STEP_SUMMARY"
