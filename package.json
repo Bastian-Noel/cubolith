@@ -1,6 +1,6 @@
 {
   "name": "cubolith",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Des cubes en 3D pour raconter des données : glace, verre, métal, bois… dans une histoire qui défile ou dans n'importe quel bloc de page.",
   "keywords": [
     "3d",
