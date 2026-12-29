@@ -14,7 +14,7 @@ h.on('cube:survol', ({ i }) => …); // le cube sous la souris, −1 si aucun
 h.on('pret', ({ index }) => …); // un passage est préparé
 ```
 
-`projeter(x, y, z)` rend la place à l’écran d’un point de la scène, en pixels : c’est ce qu’il faut pour accrocher une étiquette à un cube. `on` rend une fonction qui arrête l’écoute.
+`projeter(x, y, z)` rend la place à l’écran d’un point de la scène, en pixels. Pour accrocher des textes à la scène, [`Etiquettes`](etiquettes.md) s’en sert à ta place. `on` rend une fonction qui arrête l’écoute.
 
 ## Le défilement
 

@@ -20,6 +20,7 @@ Des cubes en 3D pour raconter des données. Si tu débutes, lis les deux premiè
 - [Les matériaux](materiaux.md) : quatorze matières, et la tienne.
 - [Les couleurs](couleurs.md) : du fond de la scène à chaque cube.
 - [Le fond](fond.md) : régler le décor, ou l’utiliser seul.
+- [Les étiquettes](etiquettes.md) : accrocher des textes à la scène.
 
 ## Faire bouger
 

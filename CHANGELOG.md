@@ -2,6 +2,16 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.6.0] : les étiquettes
+
+### Ajouté
+
+- `new Etiquettes(scene)` affiche les étiquettes des pages : elles suivent leur point, restent dans la scène, tracent leur trait et s'effacent avec la page. `placer` permet d'en placer certaines soi-même.
+
+### Modifié
+
+- Une étiquette s'écrit `{ texte, point, style, decalage }`. Le type `Etiquette` décrivait une liste `[texte, x, y, z…]`, que la bibliothèque n'affichait pas.
+
 ## [0.5.1] : la page npm à jour
 
 Le code de la bibliothèque ne change pas.

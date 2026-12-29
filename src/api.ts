@@ -80,7 +80,17 @@ export interface CameraReglages {
   /** le nom d'une caméra déclarée avec histoire().camera(nom, …) */ base?: string;
 }
 
-export type Etiquette = [texte: string, x: number, y: number, z: number, style?: unknown, dx?: number, dy?: number];
+/** Un texte accroché à un point de la scène (voir `Etiquettes`, qui les affiche). */
+export interface Etiquette {
+  /** `\n` : à la ligne */ texte: string;
+  /** l'endroit montré, dans la scène */ point: readonly [x: number, y: number, z: number];
+  /** une ou plusieurs classes CSS, au choix */ style?: string;
+  /** écart en pixels [droite, bas] ; s'il monte ou descend, un trait relie l'étiquette à son point */ decalage?: readonly [
+    droite: number,
+    bas: number,
+  ];
+  /** ce que tu veux retrouver dans `placer` */ [reglage: string]: unknown;
+}
 
 /** Ce que toutes les pages ont en commun. Les réglages d'un type de page (`valeurs`, `groupes`, `points`…) viennent en plus. */
 export interface Page {
@@ -102,7 +112,7 @@ export interface Page {
   /** le grand chiffre derrière la glace : '−17', ou { valeur, de } pour compter depuis `de` */ chiffre?:
     string | number | { valeur: string | number; de?: number };
   /** ce que disent les lecteurs d'écran ; sinon un résumé des données */ description?: string;
-  /** étiquettes 3D de la page (ton ui.js les affiche) */ etiquettes?: (repere: any) => Etiquette[];
+  /** les étiquettes de la page, affichées par `new Etiquettes(histoire)` ou par ton code */ etiquettes?: (repere: any) => Etiquette[];
   /** 'glace' (par défaut), 'verre', 'metal', 'or', 'cuivre', 'bois', 'pierre', 'porcelaine', 'plastique', 'carton', 'neige', 'braise', 'gelee', 'neon', ou le tien ; ou une fonction du cube */ materiau?: ReglageMateriau;
   /** règles de couleur et de matériau, par plage ou par groupe */ colorier?: RegleCouleur[];
   /** un sélecteur : le texte de la page */ texte?: string;

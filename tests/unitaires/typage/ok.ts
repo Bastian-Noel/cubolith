@@ -144,3 +144,14 @@ bloc.image().then(b => b.size);
 const oeil: { distance: number; dy: number } = bloc.regarder({ tour: 30, dy: 0.1 });
 void oeil;
 bloc.detruire();
+
+// les étiquettes
+import { Etiquettes, type Etiquette } from '../../../dist/types/index';
+const record: Etiquette = { texte: 'record', point: [0, 2, 0], style: 'grand', decalage: [60, -40], annee: 2022 };
+bloc.montrer({ type: 'colonnes', valeurs: [1, 2], etiquettes: () => [record] });
+new Etiquettes(bloc).detruire();
+new Etiquettes(h, {
+  dans: '#labs',
+  marges: { haut: 60 },
+  placer: ({ annee }, { point, largeur }) => (annee ? { x: point.x + largeur, y: point.y, trait: { x: 0, y: 0 } } : false),
+});

@@ -4,20 +4,20 @@
 
 ## Les dossiers de `src/`
 
-| Dossier                                                  | Responsabilité                                                             |
-| -------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `index.ts`, `api.ts`                                     | ce qui est public : les exports et les types                               |
-| `histoire.ts`                                            | `histoire()` et `scene()`                                                  |
-| `hotes/`                                                 | où s’affiche la scène : la fenêtre ou un bloc                              |
-| `connecteurs/`                                           | défilement, souris, horloge ; aucun ne connaît la 3D                       |
-| `dispositions/`                                          | où va chaque cube ; un fichier par forme dans `types/`                     |
-| `animation/`                                             | association, trajets, effets, mélange de deux pages                        |
-| `materiaux/`                                             | les matières, en GLSL                                                      |
-| `fond/`                                                  | le décor, compilé aussi tout seul                                          |
-| `objets/`                                                | banquise, mer, relief, lames, sculptures                                   |
-| `rendu/`                                                 | shaders, cubes instanciés, constantes partagées                            |
-| `moteur/`                                                | assemble tout : boucle, places, image, survol, préchargement               |
-| `camera/`, `scene/`, `donnees/`, `interface/`, `outils/` | cadrage, état d’un cube, séries, accessibilité et film, fonctions communes |
+| Dossier                                                  | Responsabilité                                                                         |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `index.ts`, `api.ts`                                     | ce qui est public : les exports et les types                                           |
+| `histoire.ts`                                            | `histoire()` et `scene()`                                                              |
+| `hotes/`                                                 | où s’affiche la scène : la fenêtre ou un bloc                                          |
+| `connecteurs/`                                           | défilement, souris, horloge ; aucun ne connaît la 3D                                   |
+| `dispositions/`                                          | où va chaque cube ; un fichier par forme dans `types/`                                 |
+| `animation/`                                             | association, trajets, effets, mélange de deux pages                                    |
+| `materiaux/`                                             | les matières, en GLSL                                                                  |
+| `fond/`                                                  | le décor, compilé aussi tout seul                                                      |
+| `objets/`                                                | banquise, mer, relief, lames, sculptures                                               |
+| `rendu/`                                                 | shaders, cubes instanciés, constantes partagées                                        |
+| `moteur/`                                                | assemble tout : boucle, places, image, survol, préchargement                           |
+| `camera/`, `scene/`, `donnees/`, `interface/`, `outils/` | cadrage, état d’un cube, séries, accessibilité, étiquettes et film, fonctions communes |
 
 ## Quelques règles
 

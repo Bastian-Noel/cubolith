@@ -3,7 +3,7 @@
  * Un module ne garde pour lui que ce qui ne regarde personne d'autre.
  */
 import type * as THREE from 'three';
-import type { EvenementsHistoire, OptionsMoteur, Page } from '../api';
+import type { Etiquette, EvenementsHistoire, OptionsMoteur, Page } from '../api';
 import type { CatalogueEffets, Depart, Effet } from '../animation/Effets';
 import type { Cadre } from '../camera/Camera';
 import type { Pointeur } from '../connecteurs/Pointeur';
@@ -103,7 +103,7 @@ export interface Etape extends TypeDePage {
   assoc: boolean;
   ambiance: number;
   texte: HTMLElement | null;
-  labels: () => any[];
+  labels: () => Etiquette[];
 }
 
 /** Les réglages nommés propres à une scène. */

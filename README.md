@@ -185,9 +185,9 @@ Une **page** dit où sont les cubes et de quoi ils sont faits. Un **passage** le
 
 | Import            | Contenu                      | Minifié |
 | ----------------- | ---------------------------- | ------- |
-| `cubolith`        | la lib, Three.js à part      | 134 Ko  |
+| `cubolith`        | la lib, Three.js à part      | 137 Ko  |
 | `cubolith/fond`   | le fond seul                 | 19 Ko   |
-| `cubolith/bundle` | la lib avec Three.js compris | 479 Ko  |
+| `cubolith/bundle` | la lib avec Three.js compris | 482 Ko  |
 
 > [!IMPORTANT]
 > Essayé sur Chromium et Firefox, sous Windows. Safari et les vrais téléphones n’ont pas encore été essayés : un retour est le bienvenu.

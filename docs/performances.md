@@ -38,4 +38,4 @@ Une scène hors de l’écran ne calcule rien. Un navigateur accepte une quinzai
 - 600 cubes par scène ; `cubesMax` change ce plafond. Pour des milliers de valeurs, utilise `lames`.
 - Essayé sur Chromium et Firefox, sous Windows. **Pas encore essayé** : Safari, un vrai téléphone, un ordinateur peu puissant.
 - Three.js : essayé avec 0.139, 0.150, 0.170 et 0.187. Avant la 0.139, la lib ne démarre pas.
-- `cubolith/bundle`, avec Three.js compris, pèse 479 Ko (environ 150 Ko compressé).
+- `cubolith/bundle`, avec Three.js compris, pèse 482 Ko (environ 150 Ko compressé).

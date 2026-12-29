@@ -6,6 +6,8 @@ export { Pointeur } from './connecteurs/Pointeur';
 export type { EvenementsPointeur, OptionsPointeur, Point } from './connecteurs/Pointeur';
 export { Horloge } from './connecteurs/Horloge';
 export type { EvenementsHorloge, OptionsHorloge } from './connecteurs/Horloge';
+export { Etiquettes } from './interface/Etiquettes';
+export type { ContexteEtiquette, OptionsEtiquettes, PlaceEtiquette } from './interface/Etiquettes';
 export { fond } from './fond/seul';
 export type { FondSeul, OptionsFond } from './fond/seul';
 export type { MotifFond, ReglagesFond } from './fond/reglages';

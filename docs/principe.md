@@ -12,7 +12,7 @@ Les cubes ne sont pas recréés d’une page à l’autre. C’est ce qui permet
 
 ![Ton code décrit les pages et reçoit des événements](schemas/roles.svg)
 
-cubolith n’écrit ni titre, ni bouton, ni barre de progression, et ne joue aucun son. Il envoie des événements ; ton code décide. Deux exceptions, que tu peux couper : la bulle de survol (`infobulle: false`) et l’onde au clic (`choc: false`).
+cubolith n’écrit ni titre, ni bouton, ni barre de progression, et ne joue aucun son. Il envoie des événements ; ton code décide. Deux exceptions, que tu peux couper : la bulle de survol (`infobulle: false`) et l’onde au clic (`choc: false`). Et une aide, si tu la demandes : [`Etiquettes`](etiquettes.md) accroche tes textes à la scène.
 
 ## Deux portes d’entrée
 
