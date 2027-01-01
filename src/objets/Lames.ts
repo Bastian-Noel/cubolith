@@ -10,6 +10,14 @@ import type { Monde } from '../moteur/Monde';
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 
+/* Le quadrillage des lames : les mêmes mesures que dans rendu/shaders/lames.vert.glsl. */
+const PAS_X = 0.0505, // d'un jour au suivant
+  PAS_Z = 0.158, // d'une année à la suivante
+  LARGEUR = 0.043,
+  PROFONDEUR = 0.125;
+const hauteurDe = (valeur: number) => 0.05 + Math.abs(valeur) ** 0.8 * 1.9;
+const HAUTEUR_MAX = hauteurDe(1) + 0.04;
+
 /** Les valeurs d'une page « lames », dans l'ordre du calendrier. */
 function lireJours(p: any): number[] {
   if (p.valeurs) return p.valeurs.map((v: number) => clamp(v, -1, 1));
@@ -33,7 +41,8 @@ export function creerLames({ scene, U, ondes: ONDES }: Monde, page: any) {
       d.setUTCDate(d.getUTCDate() + 1);
     }
   }
-  const PARCASE = new Map(jours.map((j, i) => [j[1] * 400 + j[0], i]));
+  const PARCASE = new Map(jours.map((j, i) => [j[1] * 400 + j[0], i])),
+    derniereRangee = jours[NJ - 1]?.[1] ?? -1;
   const fg = new THREE.InstancedBufferGeometry();
   {
     const b = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
@@ -70,6 +79,49 @@ export function creerLames({ scene, U, ondes: ONDES }: Monde, page: any) {
   champ.frustumCulled = false;
   champ.renderOrder = 0;
   scene.add(champ);
-  return { jours, PARCASE, FU, champ };
+
+  /** Le numéro du jour dont la lame est la première sur le rayon (−1 : aucune). `large`, `profond` : la taille d'une lame au sol. */
+  function premiereLame({ origin: o, direction: d }: THREE.Ray, large: number, profond: number): number {
+    // la partie du rayon entre le sol et le haut des plus grandes lames
+    const auSol = (-0.04 - o.y) / d.y,
+      enHaut = (HAUTEUR_MAX - o.y) / d.y,
+      debutUtile = Math.max(0, Math.min(auSol, enHaut)),
+      finUtile = Math.max(auSol, enHaut);
+    let trouve = -1,
+      distance = Infinity;
+    for (let r = 0; r <= derniereRangee; r++) {
+      const z = (r - 32) * PAS_Z,
+        z1 = (z - profond / 2 - o.z) / d.z,
+        z2 = (z + profond / 2 - o.z) / d.z,
+        entree = Math.max(debutUtile, Math.min(z1, z2)),
+        sortie = Math.min(finUtile, Math.max(z1, z2));
+      if (!(entree < sortie) || entree > distance) continue;
+      // seules quelques colonnes de cette rangée sont sur le chemin du rayon
+      const ca = (o.x + d.x * entree) / PAS_X + 182.5,
+        cb = (o.x + d.x * sortie) / PAS_X + 182.5;
+      for (let c = Math.max(0, Math.floor(Math.min(ca, cb))); c <= Math.min(365, Math.ceil(Math.max(ca, cb))); c++) {
+        const i = PARCASE.get(r * 400 + c);
+        if (i === undefined) continue;
+        const x = (c - 182.5) * PAS_X,
+          sol = Math.sin(x * 0.7 + FU.uTime.value * 0.6) * 0.04, // le champ ondule doucement
+          x1 = (x - large / 2 - o.x) / d.x,
+          x2 = (x + large / 2 - o.x) / d.x,
+          y1 = (sol - o.y) / d.y,
+          y2 = (sol + hauteurDe(jours[i][2]) - o.y) / d.y,
+          a = Math.max(entree, Math.min(x1, x2), Math.min(y1, y2)),
+          b = Math.min(sortie, Math.max(x1, x2), Math.max(y1, y2));
+        if (a <= b && a < distance) ((distance = a), (trouve = i));
+      }
+    }
+    return trouve;
+  }
+
+  /** Le jour sous le rayon de la souris (−1 : aucun). Entre deux lames, on prend la case entière : l'infobulle ne clignote pas. */
+  function viser(rayon: THREE.Ray): number {
+    const i = premiereLame(rayon, LARGEUR, PROFONDEUR);
+    return i >= 0 ? i : premiereLame(rayon, PAS_X, PAS_Z);
+  }
+
+  return { jours, viser, FU, champ };
 }
 export type Lames = ReturnType<typeof creerLames>;

@@ -18,7 +18,6 @@ export function creerSurvol(
 
   const ray = new THREE.Raycaster(),
     plan = new THREE.Plane(UP, -0.25),
-    pv = V(),
     tq = Q(),
     lr = V(),
     dep = V(),
@@ -177,14 +176,11 @@ export function creerSurvol(
     const LJ = M.index.survolLames;
     if (!M.souris || !lames || LJ < 0 || Math.abs(M.position - LJ) > 0.02) return;
     ray.setFromCamera(M.souris, M.cam);
-    if (!ray.ray.intersectPlane(plan, pv)) return;
-    const c = Math.round(pv.x / 0.0505 + 182.5),
-      r = Math.round(pv.z / 0.158 + 32),
-      i = lames.PARCASE.get(r * 400 + c);
-    if (i === undefined || c < 0 || c > 365) return;
-    const v = lames.jours[i][2];
-    lames.FU.uPick.value = c + r * 400;
-    poserBulle(M.etapes[LJ].page.survol({ jour: i, valeur: v }));
+    const i = lames.viser(ray.ray);
+    if (i < 0) return;
+    const [colonne, rangee, valeur] = lames.jours[i];
+    lames.FU.uPick.value = colonne + rangee * 400;
+    poserBulle(M.etapes[LJ].page.survol({ jour: i, valeur }));
   }
 
   return {
