@@ -2,6 +2,12 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.6.1] : le survol des lames
+
+### Corrigé
+
+- Page « lames » : l'infobulle et la lame éclairée sont celles du jour sous le curseur. La hauteur des lames n'était pas comptée, et le curseur désignait un jour placé plus loin derrière.
+
 ## [0.6.0] : les étiquettes
 
 ### Ajouté
