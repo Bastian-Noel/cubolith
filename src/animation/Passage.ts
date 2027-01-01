@@ -76,7 +76,11 @@ export function creerPassage(M: Monde) {
     G = { on: 0, liq: 0, taille: 1, rouge: 0 };
   /* Les cubes visés par « fonte » ou « regel » : le groupe nommé, sinon les cubes 40 à 51. */
   function cibles(groupe: string, P: Pose): number[] {
-    if (!groupe) return Array.from({ length: GOUTTES }, (_, k) => LOST + k);
+    if (!groupe) {
+      const tous = Array.from({ length: GOUTTES }, (_, k) => LOST + k),
+        presents = tous.filter(i => P[i]?.s.x); // la page peut en avoir moins de 12
+      return presents.length ? presents : tous;
+    }
     const L: number[] = [];
     for (let i = 0; i < P.length && L.length < GOUTTES; i++) if (P[i].g === groupe && P[i].s.x) L.push(i);
     if (!L.length) throw new Error(`effet : aucun cube dans le groupe « ${groupe} »`);
@@ -218,14 +222,19 @@ export function creerPassage(M: Monde) {
         copie(c, b);
         c.hot = 1;
         c.brk = b.brk * sseg(u, 0.7, 1);
-        c.s.setScalar(x >= 1 ? 0 : 1 - 0.1 * x);
+        c.s.multiplyScalar(x >= 1 ? 0 : 1 - 0.1 * x);
       }
       if (x > 0) {
         G.on = 1;
         G.liq = 1 - sseg(u, 0.26, 0.52);
         G.rouge = 1;
-        G.taille = lerp(0.93, 1, x);
+        G.taille = lerp(0.93, 1, x) * lerp(B[vises[0]].s.x, 1, G.liq); // l'eau prend la taille des cubes qu'elle devient
       }
+    } else if (KA.fonte != null && u < 0.45) {
+      // la page d'après ne fait pas regeler l'eau : elle reste tant qu'on est sur la page, puis s'évapore
+      for (let k = 0; k < GOUTTES; k++) eau(k, t, goutte[k]);
+      G.on = G.liq = G.rouge = 1;
+      G.taille = lerp(1, -0.7, sseg(u, 0, 0.45)); // sous zéro, même la jonction entre deux gouttes disparaît
     }
   }
   return { fr, goutte, G, eau, melange, evaluer };

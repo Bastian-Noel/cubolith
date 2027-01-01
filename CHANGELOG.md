@@ -2,6 +2,13 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.6.3] : l'eau ne disparaît plus
+
+### Corrigé
+
+- Effet « fonte » : l'eau reste affichée tant qu'on est sur la page, même si la page suivante n'a pas l'effet « regel ». Elle disparaissait dès que la page s'arrêtait.
+- Effet « regel » : l'eau devient des cubes à la taille de la page, sans saut à la fin. Une page qui a moins de 12 cubes à regeler ne montre plus de cube en trop.
+
 ## [0.6.2] : les lames se trient sur place
 
 ### Ajouté
