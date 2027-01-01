@@ -13,6 +13,8 @@ const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789
 /* Le quadrillage des lames : les mêmes mesures que dans rendu/shaders/lames.vert.glsl. */
 const PAS_X = 0.0505, // d'un jour au suivant
   PAS_Z = 0.158, // d'une année à la suivante
+  PAS_TRI = 0.145, // d'un jour au suivant, une fois trié
+  GAUCHE_TRI = -8.8, // la place du jour le plus chaud, une fois trié
   LARGEUR = 0.043,
   PROFONDEUR = 0.125;
 const hauteurDe = (valeur: number) => 0.05 + Math.abs(valeur) ** 0.8 * 1.9;
@@ -43,6 +45,7 @@ export function creerLames({ scene, U, ondes: ONDES }: Monde, page: any) {
   }
   const PARCASE = new Map(jours.map((j, i) => [j[1] * 400 + j[0], i])),
     derniereRangee = jours[NJ - 1]?.[1] ?? -1;
+  /** une fois trié : rangée * 400 + rang → numéro du jour */ const PARRANG = new Map<number, number>();
   const fg = new THREE.InstancedBufferGeometry();
   {
     const b = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
@@ -60,7 +63,10 @@ export function creerLames({ scene, U, ondes: ONDES }: Monde, page: any) {
     for (const l of rgs) {
       const ch = l.filter(i => jours[i][2] < 0).sort((a, b) => jours[a][2] - jours[b][2]);
       l.forEach(i => (t[i] = -1));
-      ch.forEach((i, k) => (t[i] = k));
+      ch.forEach((i, k) => {
+        t[i] = k;
+        PARRANG.set(jours[i][1] * 400 + k, i);
+      });
     }
     fg.setAttribute('aS', new THREE.InstancedBufferAttribute(t, 1));
   }
@@ -81,7 +87,11 @@ export function creerLames({ scene, U, ondes: ONDES }: Monde, page: any) {
   scene.add(champ);
 
   /** Le numéro du jour dont la lame est la première sur le rayon (−1 : aucune). `large`, `profond` : la taille d'une lame au sol. */
-  function premiereLame({ origin: o, direction: d }: THREE.Ray, large: number, profond: number): number {
+  function premiereLame({ origin: o, direction: d }: THREE.Ray, large: number, profond: number, trie: boolean): number {
+    const cases = trie ? PARRANG : PARCASE,
+      pas = trie ? PAS_TRI : PAS_X,
+      gauche = trie ? GAUCHE_TRI : -182.5 * PAS_X,
+      reduite = trie ? 0.72 : 1; // triées, les lames sont un peu moins hautes
     // la partie du rayon entre le sol et le haut des plus grandes lames
     const auSol = (-0.04 - o.y) / d.y,
       enHaut = (HAUTEUR_MAX - o.y) / d.y,
@@ -97,17 +107,17 @@ export function creerLames({ scene, U, ondes: ONDES }: Monde, page: any) {
         sortie = Math.min(finUtile, Math.max(z1, z2));
       if (!(entree < sortie) || entree > distance) continue;
       // seules quelques colonnes de cette rangée sont sur le chemin du rayon
-      const ca = (o.x + d.x * entree) / PAS_X + 182.5,
-        cb = (o.x + d.x * sortie) / PAS_X + 182.5;
+      const ca = (o.x + d.x * entree - gauche) / pas,
+        cb = (o.x + d.x * sortie - gauche) / pas;
       for (let c = Math.max(0, Math.floor(Math.min(ca, cb))); c <= Math.min(365, Math.ceil(Math.max(ca, cb))); c++) {
-        const i = PARCASE.get(r * 400 + c);
+        const i = cases.get(r * 400 + c);
         if (i === undefined) continue;
-        const x = (c - 182.5) * PAS_X,
+        const x = gauche + c * pas,
           sol = Math.sin(x * 0.7 + FU.uTime.value * 0.6) * 0.04, // le champ ondule doucement
           x1 = (x - large / 2 - o.x) / d.x,
           x2 = (x + large / 2 - o.x) / d.x,
           y1 = (sol - o.y) / d.y,
-          y2 = (sol + hauteurDe(jours[i][2]) - o.y) / d.y,
+          y2 = (sol + hauteurDe(jours[i][2]) * reduite - o.y) / d.y,
           a = Math.max(entree, Math.min(x1, x2), Math.min(y1, y2)),
           b = Math.min(sortie, Math.max(x1, x2), Math.max(y1, y2));
         if (a <= b && a < distance) ((distance = a), (trouve = i));
@@ -118,8 +128,11 @@ export function creerLames({ scene, U, ondes: ONDES }: Monde, page: any) {
 
   /** Le jour sous le rayon de la souris (−1 : aucun). Entre deux lames, on prend la case entière : l'infobulle ne clignote pas. */
   function viser(rayon: THREE.Ray): number {
-    const i = premiereLame(rayon, LARGEUR, PROFONDEUR);
-    return i >= 0 ? i : premiereLame(rayon, PAS_X, PAS_Z);
+    const tri = FU.uTri.value;
+    if (tri > 0 && tri < 1) return -1; // les lames se déplacent
+    const trie = tri === 1,
+      i = premiereLame(rayon, trie ? LARGEUR * 2.7 : LARGEUR, PROFONDEUR, trie);
+    return i >= 0 ? i : premiereLame(rayon, trie ? PAS_TRI : PAS_X, PAS_Z, trie);
   }
 
   return { jours, viser, FU, champ };

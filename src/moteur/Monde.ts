@@ -61,7 +61,7 @@ export interface TypeDePage {
   /** la mer et la banquise */ sea?: 0 | 1;
   /** vue sous l'eau */ sous?: 0 | 1;
   /** champ de lames */ field?: 0 | 1;
-  tri?: 0 | 1;
+  tri?: number; // lames : 0 dans l'ordre du calendrier, 1 triées, entre les deux pendant le changement
   /** dérive réduite */ calme?: 0 | 1;
   /** l'onde et le survol lèvent les cubes au lieu de les écarter */ plat?: 0 | 1;
   elargir?: 0 | 1;

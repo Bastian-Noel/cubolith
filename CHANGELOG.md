@@ -2,6 +2,16 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.6.2] : les lames se trient sur place
+
+### Ajouté
+
+- Lames : `donnees(page, { tri: true })` range les jours sur place, en glissant, et le survol suit le rangement.
+
+### Corrigé
+
+- Le grand chiffre garde toutes les décimales écrites : « 0,37 » s'affichait « 0,4 ».
+
 ## [0.6.1] : le survol des lames
 
 ### Corrigé

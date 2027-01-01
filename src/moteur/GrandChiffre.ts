@@ -43,10 +43,10 @@ export function creerGrandChiffre(
     const lu = txt.match(/^(\D*)([\d\s]*\d(?:,\d+)?)(.*)$/);
     if (!lu) throw new Error(`grand chiffre : « ${txt} » ne contient pas de nombre`);
     const [, av, val, ap] = lu,
-      dec = val.includes(','),
+      dec = val.split(',')[1]?.length ?? 0, // autant de décimales que dans le texte : « 0,37 » en garde deux
       fin = +val.replace(/\s/g, '').replace(',', '.'),
       deb = de ?? departDe(n);
-    const ecrit = (v: number) => av + (dec ? v.toFixed(1).replace('.', ',') : FMT.format(v).replace(/\s/g, ' ')) + ap;
+    const ecrit = (v: number) => av + (dec ? v.toFixed(dec).replace('.', ',') : FMT.format(v).replace(/\s/g, ' ')) + ap;
     const m = M.ecran.m,
       long = txt.length,
       w = M.ecran.w,

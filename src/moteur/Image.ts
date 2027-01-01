@@ -177,7 +177,9 @@ export function creerImage(M: Monde, P: Parties) {
     const { FU } = lames;
     FU.uIn.value = b.field && !a.field ? u : 1;
     FU.uOut.value = a.field && !b.field ? u : 0;
-    FU.uTri.value = a.tri ? 1 : a.field && b.tri ? u : 0;
+    const triA = a.tri ?? 0,
+      triB = b.tri ?? 0;
+    FU.uTri.value = !a.field ? triB : b.field ? lerp(triA, triB, u) : triA;
     lames.champ.visible = !!((b.field && u > 0) || (a.field && (b.field || u < 0.7)));
   }
 

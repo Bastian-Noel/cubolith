@@ -303,7 +303,7 @@ export function demarrer({ opts, pages, registre, ev, ecran, hote, creerConducte
       const lue = lirePage(page, n);
       agrandir([lue]);
       Object.assign(E, lue);
-      poses.recomposer(n, comment);
+      poses.recomposer(n, comment, avantE.tri);
       if ('chiffre' in nouvelles) chiffre.dessiner(n);
       if ('couleurs' in nouvelles) image.charger();
     } catch (e) {

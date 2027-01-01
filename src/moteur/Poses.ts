@@ -13,6 +13,7 @@ interface Recomposition {
   /** l'image en cours : les mêmes objets d'une image à l'autre */ image: Pose;
   cadreAvant?: Cadre;
   cadreCible?: Cadre;
+  /** lames : le tri au départ et à l'arrivée */ tri: [number, number];
   /** avancement, de 0 à 1 */ t: number;
   duree: number;
   force: number;
@@ -69,11 +70,16 @@ export function creerPoses(M: Monde, melange: Melange) {
       P[n] = pose(n, P[n - 1]);
     });
     M.poses = P;
+    for (const [n, r] of encours) M.etapes[n].tri = r.tri[1];
     encours.clear();
   }
 
-  /** Les cubes de la page n glissent de leur place affichée vers leur nouvelle place. */
-  function recomposer(n: number, { duree = 1.7, force = 0.8, decalage = 0.35 }: ReglagesRecomposition = {}): void {
+  /** Les cubes de la page n glissent de leur place affichée vers leur nouvelle place. `triAvant` : le tri des lames affiché jusqu'ici. */
+  function recomposer(
+    n: number,
+    { duree = 1.7, force = 0.8, decalage = 0.35 }: ReglagesRecomposition = {},
+    triAvant = M.etapes[n].tri ?? 0,
+  ): void {
     const avant = M.poses[n].map(s => {
       const o = neuf();
       copie(o, s);
@@ -85,12 +91,14 @@ export function creerPoses(M: Monde, melange: Melange) {
       cible = pose(n, M.poses[n - 1]),
       cadreCible = E.cadre;
     E.cadre = cadreCible && (cadreAvant ?? cadreCible); // la caméra suit les cubes, sans sauter
+    const tri: [number, number] = [triAvant, E.tri ?? 0];
+    if (E.field) E.tri = triAvant; // les lames aussi
     const image = M.cubes.map(neuf) as Pose;
     image.provisoire = true;
     image.ici = cible.ici;
     image.natif = cible.natif;
     image.natifPoses = cible.natifPoses;
-    encours.set(n, { avant, cible, image, cadreAvant, cadreCible, t: 0, duree, force, decalage });
+    encours.set(n, { avant, cible, image, cadreAvant, cadreCible, tri, t: 0, duree, force, decalage });
     M.reveiller();
   }
 
@@ -100,6 +108,7 @@ export function creerPoses(M: Monde, melange: Melange) {
       const { cadreAvant: a, cadreCible: b } = r,
         k = soft(r.t);
       if (a && b) M.etapes[n].cadre = { distance: lerp(a.distance, b.distance, k), x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k) };
+      if (M.etapes[n].field) M.etapes[n].tri = lerp(r.tri[0], r.tri[1], r.t); // le shader adoucit déjà
       if (r.t >= 1) {
         M.poses[n] = r.cible;
         encours.delete(n);
